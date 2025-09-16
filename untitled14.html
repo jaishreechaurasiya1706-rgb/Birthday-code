@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ff80bf, #ffcce6);
+    }
+    .screen {
+      display: none;
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      animation: fadeIn 1.5s ease;
+    }
+    .active {
+      display: flex;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 15px #ff4da6, 0 0 30px #ff99cc;
+      animation: glow 2s infinite alternate;
+    }
+    h2 {
+      font-size: 2rem;
+      color: #fff;
+      text-shadow: 0 0 12px #ff4da6, 0 0 25px #ff99cc;
+    }
+    button {
+      padding: 16px 28px;
+      border: none;
+      background: #ff4da6;
+      color: white;
+      border-radius: 25px;
+      font-size: 20px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+      box-shadow: 0 0 15px #ff4da6, 0 0 30px #ff99cc;
+      animation: pulse 1.5s infinite;
+    }
+    button:hover {
+      background: #e60073;
+    }
+
+    /* Heart */
+    .heart {
+      width: 150px;
+      height: 150px;
+      background: red;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: beat 1s infinite;
+      margin: 20px auto;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 150px;
+      height: 150px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+    .heart::before { top: -75px; left: 0; }
+    .heart::after { left: 75px; top: 0; }
+
+    /* Animations */
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes glow {
+      from {text-shadow: 0 0 15px #ff4da6;}
+      to {text-shadow: 0 0 35px #ff99cc;}
+    }
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.07);}
+      100% {transform: scale(1);}
+    }
+    @keyframes beat {
+      0%, 100% {transform: rotate(-45deg) scale(1);}
+      50% {transform: rotate(-45deg) scale(1.2);}
+    }
+    @keyframes float {
+      0% {transform: translateY(100vh);}
+      100% {transform: translateY(-120vh);}
+    }
+    @keyframes fall {
+      to {transform: translateY(100vh) rotate(360deg);}
+    }
+    @keyframes sparkle {
+      0%, 100% {opacity: 0; transform: scale(0);}
+      50% {opacity: 1; transform: scale(1);}
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      animation: float 7s infinite ease-in;
+      box-shadow: 0 0 15px rgba(255,255,255,0.9);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 20px;
+      opacity: 0.9;
+      top: -20px;
+      animation: fall 3s linear forwards;
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 2s infinite;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Screen 1: Mail -->
+  <div class="screen active" id="mailScreen">
+    <h2 style="font-size:2.5rem;">📩 You have a Magical Birthday Mail!</h2>
+    <button onclick="nextScreen('wishScreen')">Open ✨</button>
+  </div>
+
+  <!-- Screen 2: Birthday wish -->
+  <div class="screen" id="wishScreen">
+    <h1>Happy Birthday mere shona ❤️</h1>
+    <button onclick="nextScreen('heartScreen')">Click Me 🌸</button>
+  </div>
+
+  <!-- Screen 3: Beating Heart + cute message -->
+  <div class="screen" id="heartScreen">
+    <div class="heart"></div>
+    <h2>Jaanu, Happy Birthday 💖</h2>
+    <button onclick="nextScreen('cakeScreen')">Click More 🎀</button>
+  </div>
+
+  <!-- Screen 4: Cake -->
+  <div class="screen" id="cakeScreen">
+    <h2>🎂 Enjoy your Birthday to the Fullest meri jaan 💋</h2>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Birthday_cake_with_candles.jpg" alt="Birthday Cake">
+    <button onclick="celebrate()">Next 🎉</button>
+  </div>
+
+  <!-- Final Screen -->
+  <div class="screen" id="finalScreen">
+    <h1>🎊 Happy Birthday Aaradhya 🎊</h1>
+    <h2>With all my love 💖</h2>
+  </div>
+
+  <script>
+    function nextScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      addSparkles();
+    }
+
+    function celebrate() {
+      nextScreen('finalScreen');
+      // Balloons
+      for (let i = 0; i < 25; i++) {
+        let b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.background = ["#ff4da6","#ff99cc","#ffccff","#ffe6f2","#ff66b2"][Math.floor(Math.random()*5)];
+        b.style.animationDuration = (5 + Math.random()*5) + "s";
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),10000);
+      }
+      // Confetti
+      for (let i = 0; i < 50; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = ["#ff4da6","#ff9999","#ffcc00","#66ff99","#99ccff"][Math.floor(Math.random()*5)];
+        c.style.animationDuration = (2 + Math.random()*3) + "s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+      }
+    }
+
+    function addSparkles() {
+      for (let i = 0; i < 12; i++) {
+        let s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),2000);
+      }
+    }
+  </script>
+
+</body>
+</html>
